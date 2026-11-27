@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOOP Rewards — Task 01 Product Analytics &amp; Data Readiness Blueprint</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-banner" role="alert">
+    <strong>SIMULATED DATA NOTICE:</strong> All metrics and records shown are from a fictional/simulated sample for analytical design &amp; QA testing only — <u>never</u> actual VELOOP production users, earnings, withdrawals, or company performance.
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge badge-blue">DATA ANALYST INTERNSHIP · TASK 01 BLUEPRINT</span>
+        <h1>VELOOP Rewards — Product Analytics &amp; Data Readiness</h1>
+        <p class="subtitle">
+          Complete analytics blueprint, 88-field Data Dictionary, 32-event Tracking Plan, 34-KPI Catalogue,
+          cross-sheet Data Quality Audit, and Implementation Backlog.
+        </p>
+      </div>
+      <div class="downloads">
+        <a class="btn btn-primary" href="https://github.com/Rutuja1423/VELoop" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-outline" href="Data_Analyst_01%20(4)%20(1).pdf" target="_blank" rel="noopener">Task 01 PDF</a>
+        <a class="btn btn-outline" href="VELoop_Rewards_Data_01.xlsx" download>Workbook 1 (.xlsx)</a>
+        <a class="btn btn-outline" href="VELOOP_Simulated_User_Behavior_1000.xlsx" download>Workbook 2 (.xlsx)</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="nav-tabs" aria-label="Blueprint Sections">
+    <button class="tab active" data-tab="overview">Overview &amp; Sample</button>
+    <button class="tab" data-tab="coverage">Coverage &amp; Gaps</button>
+    <button class="tab" data-tab="events">Event Plan (32)</button>
+    <button class="tab" data-tab="dictionary">Data Dictionary (88)</button>
+    <button class="tab" data-tab="kpis">KPI Catalogue (34)</button>
+    <button class="tab" data-tab="model">Data Model &amp; Pipeline</button>
+    <button class="tab" data-tab="quality">Data Quality &amp; Controls</button>
+    <button class="tab" data-tab="backlog">Assumptions &amp; Backlog</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-head">
+        <h2>Simulated Sample Profile (01 Apr 2026 – 15 Sep 2026)</h2>
+        <span class="pill">In the provided simulated dataset</span>
+      </div>
+      <div id="wb1-cards" class="card-grid"></div>
+
+      <h3 class="subhead">Paired Simulated Behavioral Workbook (1,000 Independent Users — Remediated)</h3>
+      <div id="wb2-cards" class="card-grid"></div>
+
+      <div class="chart-grid">
+        <div class="panel">
+          <h3>Simulated Acquisition Source (WB1 Clean)</h3>
+          <div id="chart-acq" class="bar-list"></div>
+        </div>
+        <div class="panel">
+          <h3>Simulated Account Status (WB1 Clean)</h3>
+          <div id="chart-status" class="bar-list"></div>
+        </div>
+        <div class="panel">
+          <h3>Simulated Primary Device (WB1 Clean)</h3>
+          <div id="chart-device" class="bar-list"></div>
+        </div>
+        <div class="panel">
+          <h3>Simulated Task Outcomes (WB2, 9,846 attempts)</h3>
+          <div id="chart-tasks" class="bar-list"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Feature Usage Summary (Simulated WB2 — 35,704 Events across 15 Features)</h3>
+        <div id="table-feature-usage" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COVERAGE & GAPS -->
+    <section id="tab-coverage" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Package A — Product Area Mapping &amp; Data Coverage Matrix</h2>
+      </div>
+      <div class="panel">
+        <div id="table-coverage" class="table-wrap"></div>
+      </div>
+      <div class="section-head" style="margin-top: 1.5rem;">
+        <h2>Top 12 Critical Analytics Gaps (Work Package A4 / R)</h2>
+      </div>
+      <div class="panel">
+        <div id="table-gaps" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EVENT PLAN -->
+    <section id="tab-events" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Package F — Production Event Tracking Plan</h2>
+        <span class="pill">Naming Standard: lowercase object_action</span>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="search-events" placeholder="Search events, triggers, features, KPIs..." />
+        <select id="filter-event-feature"><option value="">All Features</option></select>
+      </div>
+      <div class="panel">
+        <div id="table-events" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA DICTIONARY -->
+    <section id="tab-dictionary" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Package G — VELOOP Data Dictionary (88 Fields, 12 Columns)</h2>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="search-dict" placeholder="Search field name, definition, validation..." />
+        <select id="filter-dict-entity"><option value="">All Entities</option></select>
+        <select id="filter-dict-status"><option value="">All Statuses</option></select>
+      </div>
+      <div class="panel">
+        <div id="table-dict" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: KPI CATALOGUE -->
+    <section id="tab-kpis" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Package I — VELOOP KPI Catalogue (34 KPIs, Zero Fictional Targets)</h2>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="search-kpi" placeholder="Search KPI name, formula, source..." />
+        <select id="filter-kpi-cat"><option value="">All Categories</option></select>
+      </div>
+      <div class="panel">
+        <div id="table-kpis" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DATA MODEL & PIPELINE -->
+    <section id="tab-model" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Packages B, H, O &amp; P — Logical Data Model, Pipeline &amp; Governance</h2>
+      </div>
+
+      <div class="panel">
+        <h3>Work Package H — Logical Data Model (Core Entities, Keys &amp; Cardinality)</h3>
+        <div class="er-svg-wrap">
+          <svg viewBox="0 0 980 430" class="er-svg" aria-label="VELOOP Logical Data Model ER Diagram">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#1f4e78" />
+              </marker>
+            </defs>
+            <!-- Connectors from Users (center-top) -->
+            <line x1="490" y1="108" x2="120" y2="175" stroke="#1f4e78" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="490" y1="108" x2="365" y2="175" stroke="#1f4e78" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="490" y1="108" x2="615" y2="175" stroke="#1f4e78" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="490" y1="108" x2="860" y2="175" stroke="#1f4e78" stroke-width="2" marker-end="url(#arrow)" />
+
+            <line x1="120" y1="275" x2="120" y2="325" stroke="#2d7a78" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="365" y1="275" x2="365" y2="325" stroke="#2d7a78" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="615" y1="275" x2="615" y2="325" stroke="#2d7a78" stroke-width="2" marker-end="url(#arrow)" />
+            <line x1="860" y1="275" x2="860" y2="325" stroke="#2d7a78" stroke-width="2" marker-end="url(#arrow)" />
+
+            <!-- Users -->
+            <g transform="translate(350,14)">
+              <rect width="280" height="94" rx="8" fill="#ffffff" stroke="#1f4e78" stroke-width="2.5"/>
+              <rect width="280" height="28" rx="8" fill="#1f4e78"/>
+              <text x="140" y="19" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">Users (1)</text>
+              <text x="12" y="48" font-size="11" fill="#111"><tspan font-weight="bold">PK:</tspan> user_id</text>
+              <text x="12" y="65" font-size="11" fill="#334">registration_datetime, account_status</text>
+              <text x="12" y="82" font-size="11" fill="#334">acquisition_source, device, referral_code</text>
+            </g>
+
+            <!-- Sessions -->
+            <g transform="translate(15,175)">
+              <rect width="210" height="100" rx="8" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2c6693"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Sessions (1:N)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> session_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> user_id → Users</text>
+              <text x="10" y="76" font-size="11" fill="#334">session_start, session_end</text>
+              <text x="10" y="92" font-size="11" fill="#334">entry_point, exit_feature</text>
+            </g>
+
+            <!-- Feature Events -->
+            <g transform="translate(15,325)">
+              <rect width="210" height="92" rx="8" fill="#ffffff" stroke="#2d7a78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2d7a78"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Feature Events (1:N)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> event_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> user_id, session_id</text>
+              <text x="10" y="76" font-size="11" fill="#334">event_name, event_timestamp, status</text>
+            </g>
+
+            <!-- Task Activity -->
+            <g transform="translate(260,175)">
+              <rect width="210" height="100" rx="8" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2c6693"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Task Activity (1:N)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> activity_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> user_id, task_id, session_id</text>
+              <text x="10" y="76" font-size="11" fill="#334">task_status, validation_status</text>
+              <text x="10" y="92" font-size="11" fill="#334">failure_reason_category</text>
+            </g>
+
+            <!-- Tasks -->
+            <g transform="translate(260,325)">
+              <rect width="210" height="92" rx="8" fill="#ffffff" stroke="#2d7a78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2d7a78"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Tasks Catalog (1:N)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> task_id</text>
+              <text x="10" y="60" font-size="11" fill="#334">task_type, provider_name</text>
+              <text x="10" y="76" font-size="11" fill="#334">default_reward_amount, unit</text>
+            </g>
+
+            <!-- Rewards -->
+            <g transform="translate(510,175)">
+              <rect width="210" height="100" rx="8" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2c6693"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Rewards (Proposed 1:N)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> reward_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> user_id, reference_activity_id</text>
+              <text x="10" y="76" font-size="11" fill="#334">reward_amount, reward_unit</text>
+              <text x="10" y="92" font-size="11" fill="#334">reward_status (Pending/Credited/Rev)</text>
+            </g>
+
+            <!-- Wallet Transactions -->
+            <g transform="translate(510,325)">
+              <rect width="210" height="92" rx="8" fill="#ffffff" stroke="#2d7a78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2d7a78"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Wallet Ledger (Proposed)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> transaction_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> user_id, source_ref_id, rel_txn</text>
+              <text x="10" y="76" font-size="11" fill="#334">transaction_type, amount, unit, status</text>
+            </g>
+
+            <!-- Referrals -->
+            <g transform="translate(755,175)">
+              <rect width="210" height="100" rx="8" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2c6693"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Referrals (Proposed 1:N)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> referral_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> referring_user_id, referred_user_id</text>
+              <text x="10" y="76" font-size="11" fill="#334">created → registered → activated</text>
+              <text x="10" y="92" font-size="11" fill="#334">referral_status (Converted)</text>
+            </g>
+
+            <!-- Withdrawals -->
+            <g transform="translate(755,325)">
+              <rect width="210" height="92" rx="8" fill="#ffffff" stroke="#2d7a78" stroke-width="2"/>
+              <rect width="210" height="26" rx="8" fill="#2d7a78"/>
+              <text x="105" y="17" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">Withdrawals (Proposed)</text>
+              <text x="10" y="44" font-size="11"><tspan font-weight="bold">PK:</tspan> withdrawal_id</text>
+              <text x="10" y="60" font-size="11"><tspan font-weight="bold">FK:</tspan> user_id → Users</text>
+              <text x="10" y="76" font-size="11" fill="#334">requested/processing/final_ts, status</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 1.25rem;">
+        <h3>Work Package O — Practical Analytics Pipeline Flow</h3>
+        <div class="pipeline-flow">
+          <div class="pipe-step"><strong>1. Application</strong><span>Web / Mobile App &amp; Backend Services</span></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step"><strong>2. Collection</strong><span>Validated JSON Events (event_id, UTC)</span></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step"><strong>3. Raw Layer</strong><span>Append-only + Env Tag &amp; DLQ</span></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step"><strong>4. Transform</strong><span>Dedup, Case/Trim, FK Assertions</span></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step"><strong>5. Analytics Mart</strong><span>Conformed Fact &amp; Dim Tables</span></div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step"><strong>6. BI Dashboards</strong><span>7 Blueprints + Freshness Banner</span></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top: 1.25rem;">
+        <h3>Work Package B — User Identity &amp; Analytics Specification</h3>
+        <div id="table-user-spec" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: DATA QUALITY -->
+    <section id="tab-quality" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Packages K &amp; L — Data Quality Audit &amp; 6-Layer Control Framework</h2>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary dq-toggle active" data-dq="wb1">Workbook 1 Audit (DQ-001..DQ-016)</button>
+        <button class="btn btn-outline dq-toggle" data-dq="wb2">Workbook 2 Behavioral Audit (EVQ-001..EVQ-010)</button>
+      </div>
+      <div class="panel">
+        <div id="table-dq" class="table-wrap"></div>
+      </div>
+      <div class="section-head" style="margin-top: 1.5rem;">
+        <h2>6-Layer Data Quality Control Framework (Work Package L)</h2>
+      </div>
+      <div class="panel">
+        <div id="table-controls" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 8: ASSUMPTIONS & BACKLOG -->
+    <section id="tab-backlog" class="tab-panel">
+      <div class="section-head">
+        <h2>Work Packages Q, S &amp; Section 26 — Assumptions, Change Log &amp; Implementation Backlog</h2>
+      </div>
+      <div class="panel">
+        <h3>Prioritized Implementation Backlog (Section 26)</h3>
+        <div id="table-backlog" class="table-wrap"></div>
+      </div>
+      <div class="panel" style="margin-top: 1.25rem;">
+        <h3>Source &amp; Assumption Verification Register (Section 6 &amp; Work Package S)</h3>
+        <div id="table-assumptions" class="table-wrap"></div>
+      </div>
+      <div class="panel" style="margin-top: 1.25rem;">
+        <h3>Metric / Event Change Log (Work Package Q)</h3>
+        <div id="table-changelog" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    VELOOP Rewards Task 01 Blueprint · Simulated Data Only · Hosted publicly via GitHub Pages from
+    <a href="https://github.com/Rutuja1423/VELoop" target="_blank" rel="noopener">Rutuja1423/VELoop</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
