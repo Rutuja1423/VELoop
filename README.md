@@ -10,13 +10,6 @@
 ---
 
 ## 1. Project Overview
-
-Based on [Data_Analyst_01 (4) (1).pdf](Data_Analyst_01%20(4)%20(1).pdf) (full text extract in [pdf_text_full.txt](pdf_text_full.txt)):
-
-- **Project Type:** Product Development / Data Analytics
-- **Duration:** 22–24 Days (22–25 Day Recommended Working Schedule)
-- **Task Dependency:** Completely Independent
-- **Working Environment:** Simulated VELOOP dataset + official/public product context + documented assumptions
 - **Core Objective:** Build a reliable, traceable, and reusable analytics foundation for VELOOP—defining what should be collected, how it should be structured, how data quality is verified and controlled, what management should measure, and what engineering should implement once production activity scales.
 
 ### Source & Evidence Discipline
